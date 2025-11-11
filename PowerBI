@@ -1,0 +1,112 @@
+Power BI is a powerful tool for data analysis and visualization, and there are several advanced functions that can help you elevate your reports and dashboards. Here are some of the most used advanced functions and features in Power BI:
+1. DAX (Data Analysis Expressions) Functions
+•	CALCULATE()
+Used to evaluate an expression in a context that is modified by filters.
+Example: CALCULATE(SUM(Sales[Amount]), Region = "North")
+•	FILTER()
+Filters a table based on a given condition.
+Example: FILTER(Sales, Sales[Amount] > 100)
+•	ALL()
+Removes filters from a table or column, often used to create measures like Total Sales regardless of the filters applied.
+Example: CALCULATE(SUM(Sales[Amount]), ALL(Products))
+•	RELATED()
+Retrieves a related value from another table based on relationships.
+Example: RELATED(Customer[CustomerName])
+•	EARLIER()
+Used to access an earlier row context in a calculation.
+Example: EARLIER(Sales[Amount])
+•	IF() / SWITCH()
+Conditional logic functions that return different results depending on a condition.
+Example: IF(Sales[Amount] > 1000, "High", "Low")
+•	TIME INTELLIGENCE FUNCTIONS
+Functions like TOTALYTD(), SAMEPERIODLASTYEAR(), DATEADD(), and DAYS(), which are essential for time-based analysis.
+Example:
+Total Sales YTD = TOTALYTD(SUM(Sales[Amount]), Sales[Date])
+2. Power Query M Functions
+•	Text Functions:
+o	Text.Upper(), Text.Lower(), Text.Middle(), Text.Start(), etc., to manipulate string data.
+o	Example: Text.Upper([ProductName])
+•	Date Functions:
+o	Date.AddDays(), Date.Month(), Date.Year(), etc., for working with date fields.
+o	Example: Date.Year([OrderDate])
+•	List Functions:
+o	List.Transform(), List.Select(), List.First(), List.Last(), etc., to work with list data types.
+o	Example: List.First(Sales[Amount])
+•	Table Functions:
+o	Table.SelectRows(), Table.AddColumn(), Table.Join(), Table.Group(), etc.
+o	Example: Table.SelectRows(Orders, each [Amount] > 100)
+3. Bookmarks
+•	Bookmarks are used to capture the state of a report page and allow you to create interactive reports with different views or filters.
+•	You can create custom buttons and actions to toggle between different views, such as focusing on a particular region or product.
+4. What-If Parameters
+•	These allow users to input dynamic values and see how changes in data would impact results.
+•	A common use is for budgeting or scenario analysis where a user can modify assumptions and instantly see the effect on visuals.
+5. Custom Visuals
+•	Power BI supports custom visuals through a rich marketplace. Custom visuals like Bullet charts, KPI indicators, Heatmaps, and Radar charts enhance the appearance and functionality of your reports.
+6. Dynamic Titles and Labels
+•	Dynamic titles can change based on the filters and slicers selected. You can use DAX expressions to create dynamic titles.
+•	Example: ="Sales for " & SELECTEDVALUE(Region[RegionName])
+7. Row-Level Security (RLS)
+•	Row-level security is used to control access to specific rows in a data model based on the user’s role.
+•	You can define dynamic roles and rules that restrict data visibility based on conditions.
+8. Drillthrough and Hierarchies
+•	Drillthrough allows users to right-click on a visual element to explore data related to that element in more detail.
+•	You can set up a "Drillthrough" page to give users deep insights when they drill into specific data points.
+•	Hierarchies allow you to drill down into data along a pre-defined structure (e.g., Year → Quarter → Month → Day).
+9. Power BI Service (Cloud Functions)
+•	Scheduled Refresh: Allows you to refresh datasets at scheduled intervals, ensuring data is up-to-date.
+•	Dataflows: Dataflows allow for the transformation of data before loading it into the Power BI model and enable reuse across multiple reports.
+•	Apps and Workspaces: Organize and share reports and datasets within the Power BI service with different access levels.
+10. Parameterization and Advanced Filtering
+•	Advanced filtering techniques, such as using DAX to create measures that reflect specific filtering logic or custom parameterized filters for complex datasets.
+Example:
+SalesAboveThreshold = 
+IF(SUM(Sales[Amount]) > [SalesThreshold], SUM(Sales[Amount]), 0)
+11. Data Modeling
+•	Star Schema and Snowflake Schema: These data modeling techniques allow you to design efficient and scalable models. Use dimension and fact tables to separate data types logically.
+•	Aggregation Tables: These are pre-summarized tables that allow Power BI to handle large datasets efficiently by summarizing data at higher levels.
+12. API Integration (REST API, Power Automate)
+•	Power BI integrates with Power Automate and other APIs to automate tasks, trigger refreshes, or send alerts based on certain criteria. For instance, you can use Power Automate to send an email when a KPI exceeds a threshold.
+13. Advanced Charting Techniques
+•	Use of combinations of different chart types in a single visual (e.g., combo charts with bars and lines).
+•	Customizations like conditional formatting for visuals (e.g., changing colors of bars or maps based on value thresholds).
+14. Aggregated Measures with User-Specified Granularity
+•	You can create measures that adjust based on user interaction, allowing you to have dynamic granularity based on time periods, categories, or other slicers.
+Example:
+Sales by Period = 
+SWITCH(TRUE(),
+SELECTEDVALUE(Date[Period]) = "Monthly", SUM(Sales[Amount]),
+SELECTEDVALUE(Date[Period]) = "Quarterly", SUM(Sales[Amount])/3,
+SUM(Sales[Amount])
+)
+15. Advanced Drilldown with Hierarchical Axis
+•	Create hierarchical axes in charts that allow drilldown functionality where users can click on a visual to explore data at a more granular level (e.g., from Country → State → City).
+16. Time Series Forecasting
+•	Power BI’s in-built forecasting feature uses machine learning algorithms to predict future trends based on historical data. This is extremely helpful for trend analysis and demand forecasting.
+Example:
+•	Time Series Chart with forecast to predict future sales trends.
+________________________________________
+These are some of the advanced features and functions that allow you to take full advantage of Power BI's capabilities. Whether you're creating complex calculations with DAX or setting up automated workflows, these functions help you build sophisticated, interactive reports and dashboards.
+
+https://www.youtube.com/watch?v=air7T8wCYkU
+Building a good data model 
+
+Multiple Fact tables
+Role Playing tables
+
+Conceptional Model
+	just table names
+Logical Model
+	Tble name with column
+physical model
+	table, column, constraintnts , null, non null other metadata
+	
+Crossfilter = back to many to one without both direction
+External Tools - Dax Studio - advanced - view metrix - vertipaq analyzer - check column space
+cardinality - no. of unique values in a column
+Measure killer (tool) - gives unused column/measure
+
+Info.view.measures(), relationships(), tables()
+
+
+
